@@ -2,6 +2,7 @@ import { get, issueSignedToken, presignUrl } from '@vercel/blob';
 
 const installers = {
   android: { channel: 'android', file: 'Calendar-Android.apk' },
+  macos: { channel: 'desktop', file: 'Calendar-macOS-arm64.dmg' },
   windows: { channel: 'desktop', file: 'Calendar-Windows-x64.exe' },
   linux: { channel: 'desktop', file: 'Calendar-Linux-amd64.deb' },
 };

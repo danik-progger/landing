@@ -21,6 +21,8 @@ async function loadDownloads(channel, platforms) {
       const label = platform === "android" ? "Android" : button.textContent.trim();
       link.textContent = platform === "android" ? "Download APK" : label;
       link.setAttribute("aria-label", `Download Calendar for ${label}`);
+      const description = button.getAttribute("aria-describedby");
+      if (description) link.setAttribute("aria-describedby", description);
       button.replaceWith(link);
     }
   } catch {
@@ -29,4 +31,4 @@ async function loadDownloads(channel, platforms) {
 }
 
 loadDownloads("android", ["android"]);
-loadDownloads("desktop", ["windows", "linux"]);
+loadDownloads("desktop", ["macos", "windows", "linux"]);

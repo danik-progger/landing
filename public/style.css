@@ -103,6 +103,8 @@ footer{max-width:1144px;margin:auto;border-top:1px solid var(--line);padding:27p
 .platforms{grid-template-columns:repeat(3,minmax(0,1fr))}
 .platform-heading,.platform-downloads{justify-content:center}
 .platform-heading+.platform-downloads{margin-top:20px}
+.desktop-status{text-align:center;line-height:1.5}
+.desktop-status a{text-decoration:underline}
 @media(max-width:520px){.platforms{grid-template-columns:1fr}}
 @media(max-width:700px){.downloads{margin-top:20px;padding-top:20px}}
 .sync-feature .sync-devices{max-width:900px;gap:22px}
