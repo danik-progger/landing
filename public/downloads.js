@@ -4,15 +4,8 @@ async function loadDownloads(channel, platforms) {
     if (!response.ok) return;
     const releases = await response.json();
     const downloads = platforms.map((platform) => {
-      const url = new URL(releases[platform]);
-      if (
-        url.protocol !== "https:" ||
-        !/^[a-z0-9-]+\.public\.blob\.vercel-storage\.com$/.test(url.hostname) ||
-        url.username ||
-        url.password ||
-        url.port ||
-        !url.pathname.startsWith(`/calendar/${channel}/`)
-      ) {
+      const url = `/downloads/${platform}`;
+      if (releases[platform] !== url) {
         throw new Error("Invalid download URL");
       }
       return { platform, url };
@@ -24,7 +17,7 @@ async function loadDownloads(channel, platforms) {
       const link = document.createElement("a");
       link.className = button.className;
       link.dataset.platform = platform;
-      link.href = url.href;
+      link.href = url;
       const label = platform === "android" ? "Android" : button.textContent.trim();
       link.textContent = platform === "android" ? "Download APK" : label;
       link.setAttribute("aria-label", `Download Calendar for ${label}`);

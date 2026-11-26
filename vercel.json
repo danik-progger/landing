@@ -3,12 +3,14 @@
   "framework": null,
   "buildCommand": "",
   "outputDirectory": "public",
-  "routes": [
+  "rewrites": [
     {
-      "src": "/releases/(android|desktop)\\.json",
-      "dest": "${CALENDAR_DOWNLOADS_ORIGIN}/calendar/latest/$1.json",
-      "env": ["CALENDAR_DOWNLOADS_ORIGIN"]
+      "source": "/releases/:channel(android|desktop).json",
+      "destination": "/api/releases?channel=:channel"
     },
-    { "src": "/releases/(.*)", "status": 404 }
+    {
+      "source": "/downloads/:platform(android|macos|windows|linux)",
+      "destination": "/api/releases?platform=:platform"
+    }
   ]
 }

@@ -2,7 +2,7 @@
 
 From `landing/`, run `python3 -m http.server 4174 --bind 127.0.0.1 --directory public` and open `http://127.0.0.1:4174/`.
 
-Deploy `landing/` as a standalone Vercel project. Vercel serves `public/` at the site root and proxies the release manifests to Vercel Blob. Each platform stays unavailable until its first successful release. See [release setup](../shared/RELEASES.md).
+Deploy `landing/` as a standalone Vercel project with its private Blob store connected. Vercel serves `public/` at the site root. The release function reads the latest manifests through Vercel OIDC and issues five-minute installer links on demand. Each platform stays unavailable until its first successful release.
 
 Design: bundled Mulish typography, warm white surfaces, coral accent, and category colors. ENERGY 1 / RHYTHM 2 / MOTION 1. Three feature screens stack vertically for normal scrolling: calendar overview, event details, and cross-platform sync. Each section’s text sits above its full-width preview on desktop and mobile. No carousel, rotation timers, or slide controls. Mulish is served locally from `/fonts` with its SIL Open Font License. No external font requests.
 
