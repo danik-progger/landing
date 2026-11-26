@@ -29,4 +29,4 @@ async function loadDownloads(channel, platforms) {
 }
 
 loadDownloads("android", ["android"]);
-loadDownloads("desktop", ["macos", "windows", "linux"]);
+loadDownloads("desktop", ["windows", "linux"]);

@@ -9,7 +9,7 @@
       "destination": "/api/releases?channel=:channel"
     },
     {
-      "source": "/downloads/:platform(android|macos|windows|linux)",
+      "source": "/downloads/:platform(android|windows|linux)",
       "destination": "/api/releases?platform=:platform"
     }
   ]
