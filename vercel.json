@@ -1,0 +1,14 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "buildCommand": "",
+  "outputDirectory": "public",
+  "routes": [
+    {
+      "src": "/releases/(android|desktop)\\.json",
+      "dest": "${CALENDAR_DOWNLOADS_ORIGIN}/calendar/latest/$1.json",
+      "env": ["CALENDAR_DOWNLOADS_ORIGIN"]
+    },
+    { "src": "/releases/(.*)", "status": 404 }
+  ]
+}
